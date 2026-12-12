@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retry Backoff Timeline</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Retry Backoff Timeline</h1>
+  <p class="sub">Enter a backoff configuration to see every retry attempt with exact timestamps, cumulative elapsed time, and the gap between attempts.</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Configuration">
+    <form id="config-form" autocomplete="off">
+      <div class="grid">
+        <label>Base delay (ms)
+          <input id="base" type="number" min="0" step="1" value="500" required>
+        </label>
+        <label>Multiplier
+          <input id="multiplier" type="number" min="1" step="0.1" value="2" required>
+        </label>
+        <label>Max attempts
+          <input id="maxAttempts" type="number" min="1" step="1" value="6" required>
+        </label>
+        <label>Max delay cap (ms)
+          <input id="cap" type="number" min="0" step="1" value="30000" required>
+        </label>
+        <label>Jitter % (optional)
+          <input id="jitter" type="number" min="0" max="100" step="0.1" value="0">
+        </label>
+        <label>Jitter seed (optional)
+          <input id="seed" type="number" min="0" step="1" value="1">
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit">Render schedule</button>
+        <button type="button" id="export-csv">Export CSV</button>
+        <button type="button" id="export-json">Export JSON</button>
+      </div>
+    </form>
+    <div id="warnings" class="warnings" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-label="Timeline">
+    <h2>Timeline</h2>
+    <div id="timeline" class="timeline"></div>
+  </section>
+
+  <section class="panel" aria-label="Table">
+    <h2>Schedule table</h2>
+    <div class="table-wrap">
+      <table id="schedule-table">
+        <thead>
+          <tr>
+            <th>Attempt</th>
+            <th>Delay (ms)</th>
+            <th>Timestamp</th>
+            <th>Elapsed (ms)</th>
+            <th>Gap (ms)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Offline tool. All computation happens in your browser.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
